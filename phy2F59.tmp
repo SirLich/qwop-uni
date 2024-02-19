@@ -1,0 +1,75 @@
+[gd_scene load_steps=10 format=3 uid="uid://d3aexkhyc2wl3"]
+
+[ext_resource type="Script" path="res://unicycle.gd" id="1_5wnd5"]
+[ext_resource type="Texture2D" uid="uid://by0ocfb0aijtt" path="res://assets/pedal.png" id="1_ngl6l"]
+[ext_resource type="Script" path="res://wheel.gd" id="2_nrq5h"]
+[ext_resource type="Texture2D" uid="uid://bji22usek0drx" path="res://assets/wheel.png" id="2_tmydf"]
+[ext_resource type="Texture2D" uid="uid://b0dobtb7m05eu" path="res://assets/cranks.png" id="3_scnre"]
+[ext_resource type="Texture2D" uid="uid://d0jablc74mpdk" path="res://assets/seat.png" id="4_qwe3e"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0x6n4"]
+radius = 100.02
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fn1db"]
+friction = 0.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_j6df0"]
+radius = 25.0
+height = 78.0
+
+[node name="PhysicsUni" type="Node2D"]
+script = ExtResource("1_5wnd5")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="."]
+node_a = NodePath("../Wheel")
+node_b = NodePath("../Seat")
+
+[node name="Wheel" type="CharacterBody2D" parent="."]
+script = ExtResource("2_nrq5h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wheel"]
+shape = SubResource("CircleShape2D_0x6n4")
+
+[node name="SheelSprite" type="Sprite2D" parent="Wheel"]
+position = Vector2(-4.76837e-07, -0.999999)
+scale = Vector2(0.791016, 0.791016)
+texture = ExtResource("2_tmydf")
+metadata/_edit_group_ = true
+
+[node name="Cranks" type="Sprite2D" parent="Wheel/SheelSprite"]
+texture = ExtResource("3_scnre")
+
+[node name="Pedal1Transform" type="RemoteTransform2D" parent="Wheel/SheelSprite"]
+position = Vector2(75, 1)
+remote_path = NodePath("../../../Pedal1")
+update_rotation = false
+update_scale = false
+
+[node name="Pedal2Transform" type="RemoteTransform2D" parent="Wheel/SheelSprite"]
+position = Vector2(-84, -1)
+remote_path = NodePath("../../../Pedal2")
+update_rotation = false
+update_scale = false
+
+[node name="Pedal1" type="Sprite2D" parent="."]
+position = Vector2(59.3262, -0.208983)
+texture = ExtResource("1_ngl6l")
+
+[node name="Pedal2" type="Sprite2D" parent="."]
+position = Vector2(-66.4453, -1.79101)
+texture = ExtResource("1_ngl6l")
+
+[node name="Seat" type="RigidBody2D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_fn1db")
+inertia = 10.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Seat"]
+position = Vector2(0, -241)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_j6df0")
+
+[node name="Seat2" type="Sprite2D" parent="Seat"]
+position = Vector2(-2, -3)
+scale = Vector2(1.14099, 1.14099)
+texture = ExtResource("4_qwe3e")
+offset = Vector2(2.31, -117.51)

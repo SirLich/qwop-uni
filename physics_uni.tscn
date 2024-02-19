@@ -1,0 +1,116 @@
+[gd_scene load_steps=11 format=3 uid="uid://d3aexkhyc2wl3"]
+
+[ext_resource type="Script" path="res://unicycle.gd" id="1_5wnd5"]
+[ext_resource type="Texture2D" uid="uid://by0ocfb0aijtt" path="res://assets/pedal.png" id="1_ngl6l"]
+[ext_resource type="Script" path="res://wheel_ridid.gd" id="2_75nog"]
+[ext_resource type="Texture2D" uid="uid://bji22usek0drx" path="res://assets/wheel.png" id="2_tmydf"]
+[ext_resource type="Texture2D" uid="uid://b0dobtb7m05eu" path="res://assets/cranks.png" id="3_scnre"]
+[ext_resource type="Texture2D" uid="uid://d0jablc74mpdk" path="res://assets/seat.png" id="4_qwe3e"]
+[ext_resource type="Script" path="res://rider.gd" id="7_yyy1u"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j8yj7"]
+friction = 100.0
+rough = true
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0x6n4"]
+radius = 100.02
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d0h07"]
+radius = 9.0
+height = 48.0
+
+[node name="PhysicsUni" type="Node2D"]
+script = ExtResource("1_5wnd5")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+metadata/_edit_lock_ = true
+
+[node name="Wheel" type="RigidBody2D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_j8yj7")
+script = ExtResource("2_75nog")
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="HubTrans" type="RemoteTransform2D" parent="Wheel"]
+remote_path = NodePath("../../Hub")
+update_rotation = false
+update_scale = false
+
+[node name="CameraTrans" type="RemoteTransform2D" parent="Wheel"]
+remote_path = NodePath("../../Camera2D")
+update_rotation = false
+update_scale = false
+
+[node name="RemoteTransform2D2" type="RemoteTransform2D" parent="Wheel"]
+remote_path = NodePath("../../Seat2")
+update_rotation = false
+update_scale = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wheel"]
+shape = SubResource("CircleShape2D_0x6n4")
+
+[node name="SheelSprite" type="Sprite2D" parent="Wheel"]
+position = Vector2(-4.76837e-07, -0.999999)
+scale = Vector2(0.791016, 0.791016)
+texture = ExtResource("2_tmydf")
+metadata/_edit_group_ = true
+
+[node name="Cranks" type="Sprite2D" parent="Wheel/SheelSprite"]
+texture = ExtResource("3_scnre")
+
+[node name="Pedal1Transform" type="RemoteTransform2D" parent="Wheel/SheelSprite"]
+position = Vector2(75, 1)
+remote_path = NodePath("../../../Pedal1")
+update_rotation = false
+update_scale = false
+
+[node name="FootTransform" type="RemoteTransform2D" parent="Wheel/SheelSprite"]
+position = Vector2(75, 1)
+update_rotation = false
+update_scale = false
+
+[node name="Pedal2Transform" type="RemoteTransform2D" parent="Wheel/SheelSprite"]
+position = Vector2(-84, -1)
+remote_path = NodePath("../../../Pedal2")
+update_rotation = false
+update_scale = false
+
+[node name="Pedal1" type="Sprite2D" parent="."]
+position = Vector2(59.3262, -0.208983)
+texture = ExtResource("1_ngl6l")
+metadata/_edit_lock_ = true
+
+[node name="PedalArea" type="Area2D" parent="Pedal1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pedal1/PedalArea"]
+position = Vector2(-4.3262, -5.79102)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_d0h07")
+
+[node name="Pedal2" type="Sprite2D" parent="."]
+position = Vector2(-66.4453, -1.79101)
+texture = ExtResource("1_ngl6l")
+metadata/_edit_lock_ = true
+
+[node name="Seat2" type="Sprite2D" parent="."]
+texture = ExtResource("4_qwe3e")
+offset = Vector2(2.31, -117.51)
+metadata/_edit_lock_ = true
+
+[node name="Hub" type="Node2D" parent="."]
+
+[node name="Seat" type="Node2D" parent="Hub"]
+position = Vector2(2, -202)
+
+[node name="Rider" type="Node2D" parent="Hub/Seat" node_paths=PackedStringArray("pedal", "pedal2", "seat")]
+position = Vector2(-1, 0)
+script = ExtResource("7_yyy1u")
+pedal = NodePath("../../../Pedal1")
+pedal2 = NodePath("../../../Pedal2")
+seat = NodePath("..")
+thigh_length = 130
+leg_length = 190
+segments = 9
+rider_height = 195
+
+[connection signal="input_event" from="Pedal1/PedalArea" to="Wheel" method="_on_pedal_area_input_event"]

@@ -7,8 +7,10 @@ class_name LimbLeaf
 @export var bottom_length : float
 @export var inverse_joint : bool
 
-@export var starting_state : LimbState
+@export var state : LimbState
 @export var root : Node2D
+@export var attachment_container : AttachmentContainer
+
 
 enum LimbState {
   ATTACHED,
@@ -17,8 +19,6 @@ enum LimbState {
   FLOATING
 }
 
-var state : LimbState
-var attachment_container : Node2D
 var desired_relative_position : Vector2
 
 func local(pos):
@@ -27,8 +27,8 @@ func local(pos):
 func _ready() -> void:
 	Bus.leave_attachment_container.connect(leave_attachment_container)
 	Bus.enter_attachment_container.connect(enter_attachment_container)
-	set_state(starting_state)
-
+	desired_relative_position = global_position - root.global_position
+	
 func enter_attachment_container(container : AttachmentContainer):
 	if state == LimbState.ATTACHED_TO_MOUSE:
 		attachment_container = container

@@ -1,16 +1,23 @@
-[gd_scene load_steps=17 format=3 uid="uid://d3aexkhyc2wl3"]
+[gd_scene load_steps=23 format=3 uid="uid://d3aexkhyc2wl3"]
 
-[ext_resource type="Texture2D" uid="uid://by0ocfb0aijtt" path="res://assets/pedal.png" id="1_ngl6l"]
+[ext_resource type="Texture2D" uid="uid://ctml6o77kc4v2" path="res://assets/uni/unicycle/Rim.PNG" id="2_5sdr0"]
 [ext_resource type="Script" path="res://wheel_ridid.gd" id="2_75nog"]
-[ext_resource type="Texture2D" uid="uid://bji22usek0drx" path="res://assets/wheel.png" id="2_tmydf"]
-[ext_resource type="Texture2D" uid="uid://b0dobtb7m05eu" path="res://assets/cranks.png" id="3_scnre"]
+[ext_resource type="Texture2D" uid="uid://d3232l8ke8q3u" path="res://assets/uni/unicycle/Front Frame.PNG" id="2_abkk3"]
+[ext_resource type="Texture2D" uid="uid://wwsr6jcxklk4" path="res://assets/uni/unicycle/Back Frame.PNG" id="2_vwcxb"]
+[ext_resource type="Texture2D" uid="uid://cgj27hpqb27t8" path="res://assets/uni/unicycle/Tire.PNG" id="3_w4sb3"]
 [ext_resource type="PackedScene" uid="uid://dilo6gk8q4b0k" path="res://scenes/limb_root/limb_root.tscn" id="5_7xmsb"]
 [ext_resource type="PackedScene" uid="uid://tirr4dtclf3" path="res://scenes/limb_leaf/limb_leaf.tscn" id="5_cxf5v"]
-[ext_resource type="Texture2D" uid="uid://b7g11hski0sq0" path="res://assets/seat_single.png" id="6_1fkip"]
 [ext_resource type="PackedScene" uid="uid://c4ikeuac8opwj" path="res://scenes/attachment_container/attachment_container.tscn" id="6_58vjr"]
+[ext_resource type="Texture2D" uid="uid://b7qu3mlj22mhy" path="res://assets/uni/unicycle/BackHubCap.PNG" id="7_dgiwr"]
+[ext_resource type="Texture2D" uid="uid://cj14cwg2q1qso" path="res://assets/uni/unicycle/Seatpost.PNG" id="7_ewc8j"]
+[ext_resource type="Texture2D" uid="uid://byi58etdu0scj" path="res://assets/uni/unicycle/FrontHubCap.PNG" id="7_gbj48"]
 [ext_resource type="Script" path="res://rider.gd" id="7_yyy1u"]
-[ext_resource type="AudioStream" uid="uid://c2vc21qc7kkvw" path="res://assets/sfx/footstep_wood_003.ogg" id="8_7ccu6"]
+[ext_resource type="Texture2D" uid="uid://dpkuh7a3wirrh" path="res://assets/uni/unicycle/HubMiddle.PNG" id="8_ftbxg"]
+[ext_resource type="Texture2D" uid="uid://c7vj4ck30v7mj" path="res://assets/uni/unicycle/Crank.PNG" id="8_j2pjj"]
 [ext_resource type="AudioStream" uid="uid://634s28fkrpek" path="res://assets/sfx/impactWood_light_002.ogg" id="9_2urxd"]
+[ext_resource type="Texture2D" uid="uid://dvtdf0vhhvqg5" path="res://assets/uni/unicycle/Seat.PNG" id="11_uun6j"]
+[ext_resource type="Script" path="res://scripts/easy_audio_player.gd" id="12_qrigp"]
+[ext_resource type="Texture2D" uid="uid://cds43f5x3qta8" path="res://assets/uni/unicycle/Pedal.PNG" id="18_vvmnq"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j8yj7"]
 friction = 100.0
@@ -19,24 +26,22 @@ rough = true
 [sub_resource type="CircleShape2D" id="CircleShape2D_0x6n4"]
 radius = 100.02
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_wrmn1"]
-radius = 23.1948
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_ics8c"]
-radius = 20.0
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_kin1k"]
 radius = 63.3333
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_7ax2b"]
+radius = 16.0312
+
 [node name="PhysicsUni" type="Node2D"]
 
-[node name="Wheel" type="RigidBody2D" parent="." node_paths=PackedStringArray("seat_area", "seat_root")]
+[node name="Wheel" type="RigidBody2D" parent="." node_paths=PackedStringArray("pedal_area", "seat_area", "seat_root", "player")]
 physics_material_override = SubResource("PhysicsMaterial_j8yj7")
 can_sleep = false
 script = ExtResource("2_75nog")
-seat_area = NodePath("../Hub/SeatRoot/SeatSprite/SeatArea")
+pedal_area = NodePath("../Hub/BackPedal/PedalGrabArea")
+seat_area = NodePath("../Hub/SeatRoot/SeatArea")
 seat_root = NodePath("../Hub/SeatRoot")
-metadata/_edit_lock_ = true
+player = NodePath("../Hub/EasyAudioPlayer")
 metadata/_edit_group_ = true
 
 [node name="HubTrans" type="RemoteTransform2D" parent="Wheel"]
@@ -44,121 +49,201 @@ remote_path = NodePath("../../Hub")
 update_rotation = false
 update_scale = false
 
+[node name="BackPedalTrans" type="RemoteTransform2D" parent="Wheel"]
+position = Vector2(-55, -25)
+remote_path = NodePath("../../Hub/BackPedal")
+update_rotation = false
+update_scale = false
+
+[node name="HubCapFrontTrans" type="RemoteTransform2D" parent="Wheel"]
+remote_path = NodePath("../../Hub/HubCapFront")
+update_position = false
+update_scale = false
+
+[node name="HubCapBackTrans" type="RemoteTransform2D" parent="Wheel"]
+remote_path = NodePath("../../Hub/HubCapBack")
+update_position = false
+update_scale = false
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Wheel"]
 shape = SubResource("CircleShape2D_0x6n4")
+debug_color = Color(0, 0.6, 0.701961, 0)
 
-[node name="SheelSprite" type="Sprite2D" parent="Wheel"]
-position = Vector2(-4.76837e-07, -0.999999)
-scale = Vector2(0.791016, 0.791016)
-texture = ExtResource("2_tmydf")
-metadata/_edit_group_ = true
+[node name="Graphics2" type="Node2D" parent="Wheel"]
+position = Vector2(-2, -2.86102e-06)
+scale = Vector2(0.387236, 0.387236)
 
-[node name="Cranks" type="Sprite2D" parent="Wheel/SheelSprite"]
-texture = ExtResource("3_scnre")
+[node name="BackCrank" type="Sprite2D" parent="Wheel/Graphics2"]
+position = Vector2(-82.6369, -33.5712)
+rotation = -3.13321
+scale = Vector2(1, 1)
+texture = ExtResource("8_j2pjj")
 
-[node name="Pedal1Transform" type="RemoteTransform2D" parent="Wheel/SheelSprite"]
-position = Vector2(75, 1)
-remote_path = NodePath("../../../Pedal1")
-update_rotation = false
-update_scale = false
+[node name="Rim" type="Sprite2D" parent="Wheel/Graphics2"]
+scale = Vector2(1, 1)
+texture = ExtResource("2_5sdr0")
 
-[node name="Pedal2Transform" type="RemoteTransform2D" parent="Wheel/SheelSprite"]
-position = Vector2(-84, -1)
-remote_path = NodePath("../../../Pedal2")
-update_rotation = false
-update_scale = false
+[node name="Tire" type="Sprite2D" parent="Wheel/Graphics2"]
+texture = ExtResource("3_w4sb3")
 
-[node name="Pedal1" type="Sprite2D" parent="."]
-position = Vector2(59.3262, -0.208983)
-texture = ExtResource("1_ngl6l")
-metadata/_edit_lock_ = true
-
-[node name="PedalArea" type="Area2D" parent="Pedal1"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pedal1/PedalArea"]
-position = Vector2(-4.3262, -5.79102)
-rotation = 1.5708
-shape = SubResource("CircleShape2D_wrmn1")
-
-[node name="Pedal2" type="Sprite2D" parent="."]
-position = Vector2(-66.4453, -1.79101)
-texture = ExtResource("1_ngl6l")
-metadata/_edit_lock_ = true
+[node name="FrontCrank" type="Sprite2D" parent="Wheel/Graphics2"]
+position = Vector2(82.6369, 33.5713)
+texture = ExtResource("8_j2pjj")
 
 [node name="Hub" type="Node2D" parent="."]
 
-[node name="LeftHand" parent="Hub" node_paths=PackedStringArray("root") instance=ExtResource("5_cxf5v")]
-position = Vector2(-111, -348)
+[node name="HubCapBack" type="Sprite2D" parent="Hub"]
+position = Vector2(-10, -2)
+scale = Vector2(0.392308, 0.392308)
+texture = ExtResource("7_dgiwr")
+
+[node name="HubMiddle" type="Sprite2D" parent="Hub"]
+position = Vector2(-6, 0)
+scale = Vector2(0.392308, 0.392308)
+texture = ExtResource("8_ftbxg")
+
+[node name="HubCapFront" type="Sprite2D" parent="Hub"]
+position = Vector2(7, 2)
+scale = Vector2(0.405769, 0.405769)
+texture = ExtResource("7_gbj48")
+
+[node name="EasyAudioPlayer" type="AudioStreamPlayer2D" parent="Hub"]
+stream = ExtResource("9_2urxd")
+script = ExtResource("12_qrigp")
+
+[node name="BackHand" parent="Hub" node_paths=PackedStringArray("root") instance=ExtResource("5_cxf5v")]
+z_index = -1
+position = Vector2(-158, -338)
 top_length = 120.0
 bottom_length = 120.0
 inverse_joint = true
-starting_state = 3
+state = 3
 root = NodePath("../ShoulderRoot")
 
+[node name="BackFoot" parent="Hub" node_paths=PackedStringArray("root", "attachment_container") instance=ExtResource("5_cxf5v")]
+position = Vector2(-100, -139)
+top_length = 150.0
+bottom_length = 150.0
+inverse_joint = true
+root = NodePath("../Hip")
+attachment_container = NodePath("../BackPedal/BackPedalContainer")
+
+[node name="FrontFoot" parent="Hub" node_paths=PackedStringArray("root", "attachment_container") instance=ExtResource("5_cxf5v")]
+z_index = 2
+position = Vector2(125, -98)
+top_length = 150.0
+bottom_length = 150.0
+inverse_joint = true
+root = NodePath("../Hip")
+attachment_container = NodePath("../FrontPedal/FrontPedalContainer")
+
+[node name="Hip" parent="Hub" node_paths=PackedStringArray("attached_to") instance=ExtResource("5_7xmsb")]
+position = Vector2(-1, -218)
+attached_to = NodePath("../SeatRoot/SeatSprite")
+
 [node name="RightHand" parent="Hub" node_paths=PackedStringArray("root") instance=ExtResource("5_cxf5v")]
+z_index = 1
 position = Vector2(118, -322)
 top_length = 120.0
 bottom_length = 120.0
-starting_state = 3
+state = 3
 root = NodePath("../ShoulderRoot")
 
-[node name="ForwardFoot" type="Node2D" parent="Hub"]
-position = Vector2(58, -5)
-
-[node name="ForwardFootArea" type="Area2D" parent="Hub/ForwardFoot"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hub/ForwardFoot/ForwardFootArea"]
-shape = SubResource("CircleShape2D_ics8c")
-
 [node name="ShoulderRoot" parent="Hub" node_paths=PackedStringArray("attached_to") instance=ExtResource("5_7xmsb")]
-position = Vector2(0, -400)
+position = Vector2(-1, -418)
 attached_to = NodePath("../Shoulder")
 
 [node name="Shoulder" type="Node2D" parent="Hub"]
-position = Vector2(0, -400)
+position = Vector2(-1, -418)
 
 [node name="SeatRoot" type="Node2D" parent="Hub"]
 
-[node name="SeatSprite" type="Sprite2D" parent="Hub/SeatRoot"]
+[node name="SeatArea" type="Area2D" parent="Hub/SeatRoot"]
 position = Vector2(0, -200)
 scale = Vector2(0.6, 0.6)
-texture = ExtResource("6_1fkip")
 
-[node name="SeatArea" type="Area2D" parent="Hub/SeatRoot/SeatSprite"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hub/SeatRoot/SeatSprite/SeatArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hub/SeatRoot/SeatArea"]
 shape = SubResource("CircleShape2D_kin1k")
+
+[node name="SeatSprite" type="Sprite2D" parent="Hub/SeatRoot"]
+z_index = 1
+position = Vector2(-1, -218)
+scale = Vector2(0.385714, 0.385714)
+texture = ExtResource("11_uun6j")
 
 [node name="SeatHandle" parent="Hub/SeatRoot" instance=ExtResource("6_58vjr")]
 position = Vector2(32, -219)
+
+[node name="Graphics" type="Node2D" parent="Hub/SeatRoot"]
+position = Vector2(-2, -2.86102e-06)
+scale = Vector2(0.387236, 0.387236)
+
+[node name="FrameBack" type="Sprite2D" parent="Hub/SeatRoot/Graphics"]
+z_index = -1
+position = Vector2(-28.4064, -162.691)
+scale = Vector2(1, 1)
+texture = ExtResource("2_vwcxb")
+
+[node name="FrameFront" type="Sprite2D" parent="Hub/SeatRoot/Graphics"]
+position = Vector2(-4.76837e-07, -154.944)
+scale = Vector2(1, 1)
+texture = ExtResource("2_abkk3")
+
+[node name="Seatpost" type="Sprite2D" parent="Hub/SeatRoot/Graphics"]
+position = Vector2(-4.76837e-07, -410.602)
+scale = Vector2(1, 1)
+texture = ExtResource("7_ewc8j")
 
 [node name="Camera2D" type="Camera2D" parent="Hub"]
 position = Vector2(0, -200)
 metadata/_edit_lock_ = true
 
-[node name="Rider" type="Node2D" parent="Hub" node_paths=PackedStringArray("pedal", "pedal2", "seat", "hub", "shoulder", "forward_foot")]
+[node name="BackPedal" type="Node2D" parent="Hub"]
+z_index = -1
+position = Vector2(-55, -25)
+
+[node name="BackPedal" type="Sprite2D" parent="Hub/BackPedal"]
+scale = Vector2(0.387236, 0.387236)
+texture = ExtResource("18_vvmnq")
+
+[node name="BackPedalContainer" parent="Hub/BackPedal" instance=ExtResource("6_58vjr")]
+
+[node name="PedalGrabArea" type="Area2D" parent="Hub/BackPedal"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hub/BackPedal/PedalGrabArea"]
+shape = SubResource("CircleShape2D_7ax2b")
+
+[node name="FrontPedal" type="Node2D" parent="Hub"]
+z_index = -1
+position = Vector2(50, 23)
+metadata/_edit_group_ = true
+
+[node name="FrontPedal" type="Sprite2D" parent="Hub/FrontPedal"]
+z_index = 1
+scale = Vector2(0.387236, 0.387236)
+texture = ExtResource("18_vvmnq")
+
+[node name="FrontPedalContainer" parent="Hub/FrontPedal" node_paths=PackedStringArray("player") instance=ExtResource("6_58vjr")]
+player = NodePath("../../BackPedal/BackPedalContainer/EasyAudioPlayer")
+
+[node name="PedalGrabArea" type="Area2D" parent="Hub/FrontPedal"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hub/FrontPedal/PedalGrabArea"]
+shape = SubResource("CircleShape2D_7ax2b")
+
+[node name="Rider" type="Node2D" parent="Hub" node_paths=PackedStringArray("pedal", "seat", "hub", "shoulder", "forward_foot")]
+z_index = 1
 position = Vector2(1, -202)
 script = ExtResource("7_yyy1u")
-pedal = NodePath("../../Pedal1")
-pedal2 = NodePath("../../Pedal2")
+pedal = NodePath("")
 seat = NodePath("../SeatRoot/SeatSprite")
 hub = NodePath("..")
 shoulder = NodePath("../Shoulder")
-forward_foot = NodePath("../ForwardFoot")
+forward_foot = NodePath("")
 thigh_length = 135
 leg_length = 165
 segments = 9
 rider_height = 200
 shoulder_percent = 0.73
 
-[node name="DetachFootSound" type="AudioStreamPlayer2D" parent="Hub/Rider"]
-stream = ExtResource("8_7ccu6")
-volume_db = 24.0
-
-[node name="AttachFootSound" type="AudioStreamPlayer2D" parent="Hub/Rider"]
-stream = ExtResource("9_2urxd")
-volume_db = 24.0
-
-[connection signal="input_event" from="Pedal1/PedalArea" to="Wheel" method="_on_pedal_area_input_event"]
-[connection signal="input_event" from="Hub/ForwardFoot/ForwardFootArea" to="Hub/Rider" method="_on_forward_foot_area_input_event"]
-[connection signal="input_event" from="Hub/SeatRoot/SeatSprite/SeatArea" to="Wheel" method="_on_seat_area_input_event"]
+[connection signal="input_event" from="Hub/SeatRoot/SeatArea" to="Wheel" method="_on_seat_area_input_event"]

@@ -1,8 +1,9 @@
 extends RigidBody2D
 
-@onready var pedal_area: Area2D = $"../Pedal1/PedalArea"
+@export var pedal_area: Area2D
 @export var seat_area : Node
 @export var seat_root : Node
+@export var player : EasyAudioPlayer
 
 var speed_tilt = 0.015
 var unstable_uni = 0.01
@@ -11,10 +12,14 @@ var seat_control_speed = 0.4
 var max_speed = 2000
 
 var is_peddling
+var peddle_direction : int
 var is_seating
 
 var seat_tween 
 
+func _ready() -> void:
+	pedal_area.input_event.connect(_on_pedal_area_input_event)
+	
 func is_on_floor():
 	var check = transform * Transform2D(1,Vector2(1.1, 1.1), 1, Vector2(1, 1) )
 	if test_move(check, Vector2(0, 0)) == false:
@@ -30,7 +35,12 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		engine = 1
 	
 	if is_peddling:
-		state.angular_velocity = get_distance() / 20 * get_direction()
+		# Fall off if you go too fast 
+		if peddle_direction != get_direction() and get_distance() > 120:
+			is_peddling = false
+			player.play()
+		else:
+			state.angular_velocity = get_distance() / 20 * get_direction()
 
 func _process(delta: float) -> void:
 	# Range: Roughly -1 to 1 
@@ -68,7 +78,7 @@ func _input(event: InputEvent) -> void:
 func _on_pedal_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event.is_action_pressed("left_click"):
 		is_peddling = true
-		
+		peddle_direction = get_direction()
 
 func _on_seat_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event.is_action_pressed("left_click"):

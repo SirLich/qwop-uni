@@ -7,3 +7,4 @@ var MOVE_SPEED = 60
 	
 func _physics_process(delta: float) -> void:
 	pass
+

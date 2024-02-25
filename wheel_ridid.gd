@@ -1,8 +1,20 @@
 extends RigidBody2D
 
 @onready var pedal_area: Area2D = $"../Pedal1/PedalArea"
+@export var seat_area : Node
+@export var seat_root : Node
+
+var speed_tilt = 0.015
+var unstable_uni = 0.01
+var seat_control_speed = 0.4
+
+var max_speed = 2000
 
 var is_peddling
+var is_seating
+
+var seat_tween 
+
 func is_on_floor():
 	var check = transform * Transform2D(1,Vector2(1.1, 1.1), 1, Vector2(1, 1) )
 	if test_move(check, Vector2(0, 0)) == false:
@@ -20,6 +32,23 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	if is_peddling:
 		state.angular_velocity = get_distance() / 20 * get_direction()
 
+func _process(delta: float) -> void:
+	# Range: Roughly -1 to 1 
+	var speed = linear_velocity.x / max_speed
+	
+	seat_root.global_rotation -= speed * speed_tilt 
+	
+	if is_seating:
+		if seat_tween:
+			seat_tween.kill()
+		seat_tween = get_tree().create_tween()
+		seat_tween.tween_property(seat_root, "global_rotation", get_global_mouse_position().angle_to_point(seat_root.global_position) - PI/2, seat_control_speed)
+	else:
+		# Essentially let 
+		seat_root.global_rotation *= (1 + (remap(abs(speed), 0, 1, unstable_uni, 0)))
+		
+		
+	
 func get_direction():
 	var a = pedal_area.global_position
 	var b  = global_position
@@ -29,13 +58,18 @@ func get_direction():
 func get_distance():
 	return pedal_area.global_position.distance_to(get_global_mouse_position())
 	
-func _physics_process(delta: float) -> void:
-	pass
-
 func _input(event: InputEvent) -> void:
 	if event.is_action_released("left_click"):
 		is_peddling = false
+		is_seating = false
+		if seat_tween:
+			seat_tween.kill()
 
 func _on_pedal_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event.is_action_pressed("left_click"):
 		is_peddling = true
+		
+
+func _on_seat_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event.is_action_pressed("left_click"):
+		is_seating = true

@@ -12,7 +12,6 @@ class_name LimbLeaf
 @export var root : Node2D
 @export var attachment_container : AttachmentContainer
 
-
 enum LimbState {
   ATTACHED,
   ATTACHED_TO_MOUSE,

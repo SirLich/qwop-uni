@@ -4,7 +4,10 @@ class_name AttachmentContainer
 @export var attach_sound : AudioStream
 @export var dettach_sound : AudioStream
 @export var is_pedal = false
+@export var balance_when_filled : int 
 @export var allowed_attachables : Array[String]
+
+
 @export_group("Private")
 @export var player : AudioStreamPlayer2D
 
@@ -24,8 +27,8 @@ func is_container_full():
 func _on_area_2d_mouse_entered() -> void:
 	Bus.enter_attachment_container.emit(self)
 
-	
 func notify_initial_attachment():
+	BalanceManager.add_balance(balance_when_filled)
 	num_attachments += 1
 	
 func is_connection_ok(attachable : LimbLeaf):

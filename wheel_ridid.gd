@@ -1,7 +1,7 @@
 extends RigidBody2D
 
 @export var seat_area : Node
-@export var seat_root : Node
+@export var seat_root : Node2D
 @export var player : EasyAudioPlayer
 
 var pedal_area : Area2D
@@ -9,6 +9,10 @@ var pedal_area : Area2D
 var speed_tilt = 0.015
 var unstable_uni = 0.01
 var seat_control_speed = 0.4
+
+var base_tilt_speed = 0.8
+var moving_tilt_speed = 1.1
+var input_tilt_speed = 0.5
 
 var max_speed = 2000
 
@@ -36,18 +40,26 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		engine = 1
 	
 	if is_peddling:
-		# Fall off if you go too fast 
-		if peddle_direction != get_direction() and get_distance() > 120:
-			is_peddling = false
-			player.play()
-		else:
-			state.angular_velocity = get_distance() / 20 * get_direction()
+		## Fall off if you go too fast 
+		#if peddle_direction != get_direction() and get_distance() > 120:
+			#is_peddling = false
+			#player.play()
+		#else:
+		state.angular_velocity = get_distance() / 20 * get_direction()
 
 func _process(delta: float) -> void:
 	# Range: Roughly -1 to 1 
 	var speed = linear_velocity.x / max_speed
 	
-	seat_root.global_rotation -= speed * speed_tilt 
+	seat_root.global_rotation -= speed * moving_tilt_speed * delta
+	
+	var lean_direction = 0
+	if Input.is_action_pressed("lean_left"):
+		lean_direction = -1
+	elif Input.is_action_pressed("lean_right"):
+		lean_direction = 1
+		
+	seat_root.global_rotation += input_tilt_speed * delta * lean_direction
 	
 	if is_seating:
 		if seat_tween:
@@ -56,8 +68,10 @@ func _process(delta: float) -> void:
 		seat_tween.tween_property(seat_root, "global_rotation", get_global_mouse_position().angle_to_point(seat_root.global_position) - PI/2, seat_control_speed)
 	else:
 		# Essentially let 
-		seat_root.global_rotation *= (1 + (remap(abs(speed), 0, 1, unstable_uni, 0)))
-		
+		#seat_root.global_rotation *= (1 + (remap(abs(speed), 0, 1, unstable_uni, 0)))
+		pass
+		print(BalanceManager.get_balance_ratio())
+		seat_root.global_rotation += base_tilt_speed * delta * seat_root.global_rotation * BalanceManager.get_balance_ratio()
 	
 func get_direction():
 	var a = pedal_area.global_position

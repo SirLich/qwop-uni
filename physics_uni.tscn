@@ -160,6 +160,12 @@ root = NodePath("../ShoulderRoot")
 position = Vector2(-1, -418)
 attached_to = NodePath("../Shoulder")
 
+[node name="HeadContainer" parent="Hub/ShoulderRoot" node_paths=PackedStringArray("player") instance=ExtResource("6_58vjr")]
+position = Vector2(0, -40)
+balance_when_filled = -50
+allowed_attachables = Array[String](["FRONT_HAND", "BACK_HAND"])
+player = NodePath("../../SeatRoot/FrontFrameContainer/EasyAudioPlayer")
+
 [node name="Shoulder" type="Node2D" parent="Hub"]
 position = Vector2(-1, -418)
 

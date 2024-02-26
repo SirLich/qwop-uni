@@ -49,7 +49,7 @@ static func draw_bezier(ptr, p0: Vector2, p1: Vector2, p2: Vector2, segments : i
 
 static func draw_bendy_bezier(ptr : CanvasItem, p0, p1, l0, l1, segments, reverse):
 	var pos = Draw.quadratic_bezier(p0, Draw.get_mid_pos(p0, p1, l0, l1, reverse), p1, 0.5)
-	ptr.draw_circle(pos, 10, Color.DEEP_PINK)
+	#ptr.draw_circle(pos, 10, Color.DEEP_PINK)
 	draw_bezier(ptr, p0, get_mid_pos(p0, p1, l0, l1, reverse), p1, segments)
 
 static func get_mid_pos(p0: Vector2, p1: Vector2, l0: float, l1: float, reverse: bool):

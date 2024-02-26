@@ -1,9 +1,10 @@
 extends RigidBody2D
 
-@export var pedal_area: Area2D
 @export var seat_area : Node
 @export var seat_root : Node
 @export var player : EasyAudioPlayer
+
+var pedal_area : Area2D
 
 var speed_tilt = 0.015
 var unstable_uni = 0.01
@@ -18,7 +19,7 @@ var is_seating
 var seat_tween 
 
 func _ready() -> void:
-	pedal_area.input_event.connect(_on_pedal_area_input_event)
+	Bus.pedal_input_event.connect(_on_pedal_area_input_event)
 	
 func is_on_floor():
 	var check = transform * Transform2D(1,Vector2(1.1, 1.1), 1, Vector2(1, 1) )
@@ -57,7 +58,6 @@ func _process(delta: float) -> void:
 		# Essentially let 
 		seat_root.global_rotation *= (1 + (remap(abs(speed), 0, 1, unstable_uni, 0)))
 		
-		
 	
 func get_direction():
 	var a = pedal_area.global_position
@@ -75,9 +75,10 @@ func _input(event: InputEvent) -> void:
 		if seat_tween:
 			seat_tween.kill()
 
-func _on_pedal_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+func _on_pedal_area_input_event(event: InputEvent, area : Area2D) -> void:
 	if event.is_action_pressed("left_click"):
 		is_peddling = true
+		pedal_area = area
 		peddle_direction = get_direction()
 
 func _on_seat_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:

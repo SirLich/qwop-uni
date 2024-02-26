@@ -3,6 +3,7 @@
 extends Node2D
 class_name LimbLeaf
 
+@export var id : String
 @export var top_length : float
 @export var bottom_length : float
 @export var inverse_joint : bool
@@ -25,19 +26,20 @@ func local(pos):
 	return pos - global_position
 	
 func _ready() -> void:
-	Bus.leave_attachment_container.connect(leave_attachment_container)
-	Bus.enter_attachment_container.connect(enter_attachment_container)
-	desired_relative_position = global_position - root.global_position
+	Bus.attachment_confirmed.connect(on_attached)
 	
-func enter_attachment_container(container : AttachmentContainer):
-	if state == LimbState.ATTACHED_TO_MOUSE:
-		attachment_container = container
-		set_state(LimbState.ATTACHED)
-		Bus.attachment_confirmed.emit(container, self)
-		
-func leave_attachment_container(container : AttachmentContainer):
-	if state == LimbState.ATTACHED_TO_MOUSE:
-		Bus.detachment_confirmed.emit(container, self)
+	if attachment_container:
+		attachment_container.notify_initial_attachment()
+	desired_relative_position = global_position - root.global_position
+
+func is_connection_ok(container : AttachmentContainer):
+	return true
+	
+func on_attached(container : AttachmentContainer, attachment):
+	if attachment == self:
+		if state == LimbState.ATTACHED_TO_MOUSE:
+			attachment_container = container
+			set_state(LimbState.ATTACHED)
 	
 
 func _handle_attached():
@@ -53,13 +55,18 @@ func _input(event: InputEvent) -> void:
 				set_state(LimbState.FLOATING)
 	
 func set_state(new_state : LimbState):
+	if state == LimbState.ATTACHED and new_state == LimbState.ATTACHED_TO_MOUSE:
+		Bus.detachment_confirmed.emit(attachment_container, self)
+	
 	match state:
-		_:
-			pass
+		LimbState.ATTACHED_TO_MOUSE:
+			Bus.end_mouse_follow.emit(self)
 			
 	match new_state:
 		LimbState.FLOATING:
 			desired_relative_position = global_position - root.global_position
+		LimbState.ATTACHED_TO_MOUSE:
+			Bus.start_mouse_follow.emit(self)
 			
 	state = new_state
 

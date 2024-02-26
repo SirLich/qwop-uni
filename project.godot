@@ -17,7 +17,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Bus="*res://scripts/bus.gd"
+Bus="*res://scripts/autoloads/bus.gd"
+AttachmentManager="*res://scripts/autoloads/attachment_manager.gd"
 
 [editor_plugins]
 

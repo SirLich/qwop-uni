@@ -116,6 +116,7 @@ script = ExtResource("12_qrigp")
 [node name="BackHand" parent="Hub" node_paths=PackedStringArray("root") instance=ExtResource("5_cxf5v")]
 z_index = -1
 position = Vector2(-158, -338)
+id = "BACK_HAND"
 top_length = 120.0
 bottom_length = 120.0
 inverse_joint = true
@@ -125,6 +126,7 @@ root = NodePath("../ShoulderRoot")
 [node name="BackFoot" parent="Hub" node_paths=PackedStringArray("root", "attachment_container") instance=ExtResource("5_cxf5v")]
 z_index = -1
 position = Vector2(-100, -139)
+id = "BACK_FOOT"
 top_length = 150.0
 bottom_length = 150.0
 inverse_joint = true
@@ -134,6 +136,7 @@ attachment_container = NodePath("../BackPedal/BackPedalContainer")
 [node name="FrontFoot" parent="Hub" node_paths=PackedStringArray("root", "attachment_container") instance=ExtResource("5_cxf5v")]
 z_index = 2
 position = Vector2(125, -98)
+id = "FRONT_FOOT"
 top_length = 150.0
 bottom_length = 150.0
 inverse_joint = true
@@ -147,6 +150,7 @@ attached_to = NodePath("../SeatRoot/SeatSprite")
 [node name="RightHand" parent="Hub" node_paths=PackedStringArray("root") instance=ExtResource("5_cxf5v")]
 z_index = 1
 position = Vector2(118, -322)
+id = "FRONT_HAND"
 top_length = 120.0
 bottom_length = 120.0
 state = 3
@@ -176,6 +180,7 @@ texture = ExtResource("11_uun6j")
 
 [node name="SeatHandle" parent="Hub/SeatRoot" instance=ExtResource("6_58vjr")]
 position = Vector2(32, -219)
+allowed_attachables = Array[String](["FRONT_HAND"])
 
 [node name="Graphics" type="Node2D" parent="Hub/SeatRoot"]
 position = Vector2(-2, -2.86102e-06)
@@ -196,9 +201,11 @@ texture = ExtResource("7_ewc8j")
 
 [node name="FrontFrameContainer" parent="Hub/SeatRoot" instance=ExtResource("6_58vjr")]
 position = Vector2(13, -122)
+allowed_attachables = Array[String](["FRONT_FOOT"])
 
 [node name="BackFrameContainer" parent="Hub/SeatRoot" node_paths=PackedStringArray("player") instance=ExtResource("6_58vjr")]
 position = Vector2(-17, -127)
+allowed_attachables = Array[String](["BACK_FOOT"])
 player = NodePath("../FrontFrameContainer/EasyAudioPlayer")
 
 [node name="Camera2D" type="Camera2D" parent="Hub"]
@@ -216,6 +223,7 @@ texture = ExtResource("18_vvmnq")
 
 [node name="BackPedalContainer" parent="Hub/BackPedal" instance=ExtResource("6_58vjr")]
 is_pedal = true
+allowed_attachables = Array[String](["BACK_FOOT"])
 
 [node name="FrontPedal" type="Node2D" parent="Hub"]
 z_index = -1
@@ -229,6 +237,7 @@ texture = ExtResource("18_vvmnq")
 
 [node name="FrontPedalContainer" parent="Hub/FrontPedal" node_paths=PackedStringArray("player") instance=ExtResource("6_58vjr")]
 is_pedal = true
+allowed_attachables = Array[String](["FRONT_FOOT"])
 player = NodePath("../../BackPedal/BackPedalContainer/EasyAudioPlayer")
 
 [node name="Rider" type="Node2D" parent="Hub" node_paths=PackedStringArray("seat", "hub", "shoulder")]

@@ -36,28 +36,16 @@ func get_seat_pos():
 func get_hub_pos():
 	return hub.global_position - self.global_position
 	
-func get_shoulder_pos():
-	return shoulder.global_position - self.global_position
-
-func get_right_hand_pos():
-	return right_hand.global_position - self.global_position
-	
 
 	
 func _draw() -> void:
 	var seat = get_seat_pos()
-	#Draw.draw_bendy_bezier(self, seat, get_peddle_pos(), thigh_length, leg_length, segments, true)
 	
-	var shoulder_pos = get_shoulder_pos()
-	var rider_height = shoulder_pos.distance_to(seat)
-	var bendy_back_length = (rider_height/2) + back_bend
-	Draw.draw_bendy_bezier(self, seat, shoulder_pos, bendy_back_length, bendy_back_length, segments, true)
-	
-			
+
 	#var center = Draw.get_mid_pos(get_seat_pos(), get_peddle_pos(), thigh_length, leg_length, true)
 	
 	# Head
-	draw_circle(get_shoulder_pos(), 35, Color.DODGER_BLUE)
+	#draw_circle(get_shoulder_pos(), 35, Color.DODGER_BLUE)
 
 		
 	#draw_line(get_seat_pos(), center,Color.BLACK,1,false)

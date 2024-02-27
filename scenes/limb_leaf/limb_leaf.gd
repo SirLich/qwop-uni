@@ -4,13 +4,15 @@ extends Node2D
 class_name LimbLeaf
 
 @export var id : String
-@export var top_length : float
-@export var bottom_length : float
-@export var inverse_joint : bool
-
 @export var state : LimbState
 @export var root : Node2D
 @export var attachment_container : AttachmentContainer
+
+@export_group("drawing")
+@export var do_drawing : bool
+@export var inverse_joint : bool
+@export var top_length : float
+@export var bottom_length : float
 
 enum LimbState {
   ATTACHED,
@@ -79,7 +81,8 @@ func _ensure_distance_to_root():
 		global_position = root.global_position + root.global_position.direction_to(get_global_mouse_position()) * max_distance
 
 func _draw() -> void:
-	Draw.draw_bendy_bezier(self, local(root.global_position), Vector2(0,0), bottom_length, top_length, 10, inverse_joint)
+	if do_drawing:
+		Draw.draw_bendy_bezier(self, local(root.global_position), Vector2(0,0), bottom_length, top_length, 10, inverse_joint)
 	
 func _process(delta: float) -> void:
 	queue_redraw()

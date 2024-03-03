@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://cgqybn4c3wp00"]
+[gd_scene load_steps=6 format=3 uid="uid://cgqybn4c3wp00"]
 
 [ext_resource type="Script" path="res://balance_bar.gd" id="1_hxbj7"]
+[ext_resource type="Script" path="res://game.gd" id="1_vfkrh"]
 [ext_resource type="PackedScene" uid="uid://d3aexkhyc2wl3" path="res://physics_uni.tscn" id="2_l1ig0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ypf68"]
@@ -9,6 +10,7 @@ bg_color = Color(0.776471, 0.552941, 0.137255, 1)
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j8coo"]
 
 [node name="Game" type="Node2D"]
+script = ExtResource("1_vfkrh")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 

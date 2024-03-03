@@ -1,6 +1,7 @@
 extends Node2D
 class_name AttachmentContainer
 
+@export var id : String
 @export var attach_sound : AudioStream
 @export var dettach_sound : AudioStream
 @export var is_pedal = false

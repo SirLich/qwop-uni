@@ -70,7 +70,6 @@ func _process(delta: float) -> void:
 		# Essentially let 
 		#seat_root.global_rotation *= (1 + (remap(abs(speed), 0, 1, unstable_uni, 0)))
 		pass
-		print(BalanceManager.get_balance_ratio())
 		seat_root.global_rotation += base_tilt_speed * delta * seat_root.global_rotation * BalanceManager.get_balance_ratio()
 	
 func get_direction():

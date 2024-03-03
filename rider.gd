@@ -19,15 +19,8 @@ extends Node2D
 @export var back_snap_time = 0.1
 @export var shoulder_percent = 0.7
 
-var back_tween : Tween
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if back_tween:
-		back_tween.kill()
-	back_tween = get_tree().create_tween()
-	back_tween.tween_property(shoulder, "global_position", seat.global_position + Vector2(0, -rider_height), back_snap_time)
-
 	queue_redraw()
 
 func get_seat_pos():
@@ -35,7 +28,6 @@ func get_seat_pos():
 
 func get_hub_pos():
 	return hub.global_position - self.global_position
-	
 
 	
 func _draw() -> void:

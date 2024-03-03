@@ -14,6 +14,10 @@ class_name LimbLeaf
 @export var top_length : float
 @export var bottom_length : float
 
+@export_group("private")
+@export var raycast : RayCast2D
+@export var constrain_location : Node2D
+
 enum LimbState {
   ATTACHED,
   ATTACHED_TO_MOUSE,
@@ -22,13 +26,16 @@ enum LimbState {
 }
 
 var desired_relative_position : Vector2
+var original_relative_position : Vector2
 
 func local(pos):
 	return pos - global_position
 	
 func _ready() -> void:
-	Bus.attachment_confirmed.connect(on_attached)
+	original_relative_position = global_position - root.global_position
+	constrain_location.global_position = global_position
 	
+	Bus.attachment_confirmed.connect(on_attached)
 	if attachment_container:
 		attachment_container.notify_initial_attachment()
 	desired_relative_position = global_position - root.global_position
@@ -81,10 +88,22 @@ func _ensure_distance_to_root():
 		global_position = root.global_position + root.global_position.direction_to(get_global_mouse_position()) * max_distance
 
 func _draw() -> void:
+	var pos = local(raycast.get_collision_point())
+	draw_circle(pos, 10, Color.BLACK)
 	if do_drawing:
 		Draw.draw_bendy_bezier(self, local(root.global_position), Vector2(0,0), bottom_length, top_length, 10, inverse_joint)
+
+func _physics_process(delta: float) -> void:
+	constrain_location.global_position = root.global_position + original_relative_position
 	
 func _process(delta: float) -> void:
+
+	for n in get_tree().get_nodes_in_group("constrain_location"):
+		raycast.add_exception(n)
+	raycast.remove_exception($ConstrainLocation)
+	
+	raycast.global_position = get_global_mouse_position()
+	raycast.target_position = global_position - raycast.global_position
 	queue_redraw()
 	if not Engine.is_editor_hint():
 		match state:

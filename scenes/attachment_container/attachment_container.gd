@@ -48,5 +48,3 @@ func _on_detachment_confirmed(container : AttachmentContainer, attachable : Limb
 	if container == self:
 		num_attachments -= 1
 		player.play_stream(dettach_sound)
-
-

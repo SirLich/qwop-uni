@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://cgqybn4c3wp00"]
 
-[ext_resource type="Script" path="res://balance_bar.gd" id="1_hxbj7"]
-[ext_resource type="Script" path="res://game.gd" id="1_vfkrh"]
+[ext_resource type="Script" uid="uid://bnxl8h0nq76vp" path="res://balance_bar.gd" id="1_hxbj7"]
+[ext_resource type="Script" uid="uid://bfqys1fp63nnw" path="res://game.gd" id="1_vfkrh"]
 [ext_resource type="PackedScene" uid="uid://d3aexkhyc2wl3" path="res://physics_uni.tscn" id="2_l1ig0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ypf68"]

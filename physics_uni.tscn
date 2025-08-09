@@ -1,7 +1,7 @@
-[gd_scene load_steps=23 format=3 uid="uid://d3aexkhyc2wl3"]
+[gd_scene load_steps=24 format=3 uid="uid://d3aexkhyc2wl3"]
 
 [ext_resource type="Texture2D" uid="uid://ctml6o77kc4v2" path="res://assets/uni/unicycle/Rim.PNG" id="2_5sdr0"]
-[ext_resource type="Script" path="res://wheel_ridid.gd" id="2_75nog"]
+[ext_resource type="Script" uid="uid://cwnpmhnej5nim" path="res://wheel_ridid.gd" id="2_75nog"]
 [ext_resource type="Texture2D" uid="uid://d3232l8ke8q3u" path="res://assets/uni/unicycle/Front Frame.PNG" id="2_abkk3"]
 [ext_resource type="Texture2D" uid="uid://wwsr6jcxklk4" path="res://assets/uni/unicycle/Back Frame.PNG" id="2_vwcxb"]
 [ext_resource type="Texture2D" uid="uid://cgj27hpqb27t8" path="res://assets/uni/unicycle/Tire.PNG" id="3_w4sb3"]
@@ -10,14 +10,15 @@
 [ext_resource type="Texture2D" uid="uid://b7qu3mlj22mhy" path="res://assets/uni/unicycle/BackHubCap.PNG" id="7_dgiwr"]
 [ext_resource type="Texture2D" uid="uid://cj14cwg2q1qso" path="res://assets/uni/unicycle/Seatpost.PNG" id="7_ewc8j"]
 [ext_resource type="Texture2D" uid="uid://byi58etdu0scj" path="res://assets/uni/unicycle/FrontHubCap.PNG" id="7_gbj48"]
-[ext_resource type="Script" path="res://rider.gd" id="7_yyy1u"]
+[ext_resource type="Script" uid="uid://c83kuk0jmct2a" path="res://rider.gd" id="7_yyy1u"]
 [ext_resource type="Texture2D" uid="uid://dpkuh7a3wirrh" path="res://assets/uni/unicycle/HubMiddle.PNG" id="8_ftbxg"]
 [ext_resource type="Texture2D" uid="uid://c7vj4ck30v7mj" path="res://assets/uni/unicycle/Crank.PNG" id="8_j2pjj"]
 [ext_resource type="AudioStream" uid="uid://634s28fkrpek" path="res://assets/sfx/impactWood_light_002.ogg" id="9_2urxd"]
 [ext_resource type="Texture2D" uid="uid://dvtdf0vhhvqg5" path="res://assets/uni/unicycle/Seat.PNG" id="11_uun6j"]
-[ext_resource type="Script" path="res://scripts/easy_audio_player.gd" id="12_qrigp"]
-[ext_resource type="Script" path="res://jump_area.gd" id="18_t4x3s"]
+[ext_resource type="Script" uid="uid://l0nxhgt3s3w0" path="res://scripts/easy_audio_player.gd" id="12_qrigp"]
+[ext_resource type="Script" uid="uid://cgl1buatk0uxc" path="res://jump_area.gd" id="18_t4x3s"]
 [ext_resource type="Texture2D" uid="uid://cds43f5x3qta8" path="res://assets/uni/unicycle/Pedal.PNG" id="18_vvmnq"]
+[ext_resource type="Script" uid="uid://duhsuvb8dyn4g" path="res://constrain_location.gd" id="19_3vbsu"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j8yj7"]
 friction = 100.0
@@ -137,7 +138,7 @@ inverse_joint = true
 top_length = 150.0
 bottom_length = 150.0
 
-[node name="FrontFoot" parent="Hub" node_paths=PackedStringArray("root", "attachment_container") instance=ExtResource("5_cxf5v")]
+[node name="FrontFoot" parent="Hub" node_paths=PackedStringArray("root", "attachment_container", "constrain_location") instance=ExtResource("5_cxf5v")]
 z_index = 3
 position = Vector2(50, 22)
 id = "FRONT_FOOT"
@@ -147,6 +148,7 @@ do_drawing = true
 inverse_joint = true
 top_length = 150.0
 bottom_length = 150.0
+constrain_location = NodePath("../ConstrainLocation")
 
 [node name="HipBase" parent="Hub" node_paths=PackedStringArray("root", "attachment_container") instance=ExtResource("5_cxf5v")]
 position = Vector2(-2, -222)
@@ -289,6 +291,16 @@ jump_power = -500.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hub/JumpArea"]
 position = Vector2(0, 81)
 shape = SubResource("CircleShape2D_1ao58")
+
+[node name="ConstrainLocation" type="Area2D" parent="Hub" node_paths=PackedStringArray("poly_shape") groups=["constrain_location"]]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("19_3vbsu")
+poly_shape = NodePath("CollisionPolygon2D")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hub/ConstrainLocation"]
+position = Vector2(1, -16)
+polygon = PackedVector2Array(-147, -104, 128, -99, 93, 122, -112, 120)
 
 [connection signal="input_event" from="Hub/SeatRoot/SeatArea" to="Wheel" method="_on_seat_area_input_event"]
 [connection signal="input_event" from="Hub/JumpArea" to="Hub/JumpArea" method="_on_input_event"]

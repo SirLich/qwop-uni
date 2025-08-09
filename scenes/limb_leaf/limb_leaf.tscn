@@ -1,17 +1,16 @@
 [gd_scene load_steps=3 format=3 uid="uid://tirr4dtclf3"]
 
-[ext_resource type="Script" path="res://scenes/limb_leaf/limb_leaf.gd" id="1_hf65k"]
+[ext_resource type="Script" uid="uid://f68x5kvgdlc4" path="res://scenes/limb_leaf/limb_leaf.gd" id="1_hf65k"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lrlmu"]
 
-[node name="LimbLeaf" type="Node2D" node_paths=PackedStringArray("raycast", "constrain_location")]
+[node name="LimbLeaf" type="Node2D" node_paths=PackedStringArray("raycast")]
 script = ExtResource("1_hf65k")
 raycast = NodePath("RayCast2D")
-constrain_location = NodePath("ConstrainLocation")
 
 [node name="RayCast2D" type="RayCast2D" parent="."]
-position = Vector2(-269.027, -297.059)
-target_position = Vector2(269.027, 297.059)
+position = Vector2(-71, -314)
+target_position = Vector2(71, 314)
 collision_mask = 2
 collide_with_areas = true
 collide_with_bodies = false
@@ -20,13 +19,5 @@ collide_with_bodies = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CircleShape2D_lrlmu")
-
-[node name="ConstrainLocation" type="Area2D" parent="." groups=["constrain_location"]]
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ConstrainLocation"]
-position = Vector2(1, -16)
-polygon = PackedVector2Array(24, -42, 57, -11, 60, 40, 20, 72, -43, 67, -69, 21, -37, -33, 6, -43)
 
 [connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

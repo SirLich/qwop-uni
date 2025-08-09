@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://c7fe854tvaju"]
 
-[ext_resource type="Script" path="res://unicycle.gd" id="1_pup7u"]
+[ext_resource type="Script" uid="uid://dyphwm20xu3tw" path="res://unicycle.gd" id="1_pup7u"]
 [ext_resource type="Texture2D" uid="uid://d0jablc74mpdk" path="res://assets/seat.png" id="1_xc08w"]
 [ext_resource type="Texture2D" uid="uid://bji22usek0drx" path="res://assets/wheel.png" id="1_ydefm"]
 [ext_resource type="Texture2D" uid="uid://b0dobtb7m05eu" path="res://assets/cranks.png" id="2_st0j0"]

@@ -42,4 +42,3 @@ func _draw() -> void:
 		
 	#draw_line(get_seat_pos(), center,Color.BLACK,1,false)
 	#draw_line(center, get_peddle_pos(),Color.BLACK,1,false)
-

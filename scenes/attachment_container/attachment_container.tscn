@@ -1,9 +1,9 @@
 [gd_scene load_steps=6 format=3 uid="uid://c4ikeuac8opwj"]
 
-[ext_resource type="Script" path="res://scenes/attachment_container/attachment_container.gd" id="1_nriht"]
+[ext_resource type="Script" uid="uid://f14t4y2mq123" path="res://scenes/attachment_container/attachment_container.gd" id="1_nriht"]
 [ext_resource type="AudioStream" uid="uid://c57deubldewre" path="res://assets/sfx/bong_001.ogg" id="2_p88b6"]
 [ext_resource type="AudioStream" uid="uid://634s28fkrpek" path="res://assets/sfx/impactWood_light_002.ogg" id="3_c5bs2"]
-[ext_resource type="Script" path="res://scripts/easy_audio_player.gd" id="4_w0g78"]
+[ext_resource type="Script" uid="uid://l0nxhgt3s3w0" path="res://scripts/easy_audio_player.gd" id="4_w0g78"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_x2krg"]
 radius = 12.0

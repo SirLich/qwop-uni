@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://dilo6gk8q4b0k"]
 
-[ext_resource type="Script" path="res://scenes/limb_root/limb_root.gd" id="1_bv7sm"]
+[ext_resource type="Script" uid="uid://my6loej7q0y7" path="res://scenes/limb_root/limb_root.gd" id="1_bv7sm"]
 
 [node name="LimbRoot" type="Node2D"]
 script = ExtResource("1_bv7sm")
